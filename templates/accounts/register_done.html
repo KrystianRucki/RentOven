@@ -1,8 +1,17 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Account created | RentOven</title></head>
-<body>
-  <h1>Account created</h1>
-  <p>Your account is ready.</p>
-</body>
-</html>
+{% extends "base.html" %}
+
+{% block title %}Account created{% endblock %}
+
+{% block content %}
+  <section class="card card--narrow status" aria-labelledby="done-title">
+    <div class="status__icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor"
+           stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12.5l4.5 4.5L19 7.5"/>
+      </svg>
+    </div>
+    <h1 id="done-title" class="card__title">Account created</h1>
+    <p class="card__lead">Your account is ready. You will be able to sign in and send your first firing order soon.</p>
+    <a class="button button--ghost" href="{% url 'accounts:register' %}">Back to sign up</a>
+  </section>
+{% endblock %}
