@@ -115,3 +115,96 @@
   background: var(--error-bg);
   border: 1px solid rgba(179, 38, 30, 0.25);
 }
+
+/* Show / hide password (added by register.js) */
+
+.field__control--password input {
+  padding-right: 4.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+  min-width: 3.5rem;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.password-toggle:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Password strength meter (added by register.js) */
+
+.strength {
+  --strength-color: var(--error);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.strength.is-fair {
+  --strength-color: #c7782f;
+}
+
+.strength.is-good {
+  --strength-color: var(--brick-500);
+}
+
+.strength.is-strong {
+  --strength-color: var(--success);
+}
+
+.strength__bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+
+.strength__bar span {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--cream-300);
+  transition: background var(--transition);
+}
+
+.strength__bar span:first-child,
+.strength[data-level="2"] .strength__bar span:nth-child(-n + 2),
+.strength[data-level="3"] .strength__bar span:nth-child(-n + 3),
+.strength[data-level="4"] .strength__bar span:nth-child(-n + 4) {
+  background: var(--strength-color);
+}
+
+.strength__label {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Password match hint (added by register.js) */
+
+.match-hint {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.match-hint::before {
+  content: "\2715";
+  margin-right: var(--space-1);
+}
+
+.match-hint.is-ok {
+  color: var(--success);
+}
+
+.match-hint.is-ok::before {
+  content: "\2713";
+}
