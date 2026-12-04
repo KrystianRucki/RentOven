@@ -208,3 +208,8 @@
 .match-hint.is-ok::before {
   content: "\2713";
 }
+
+/* An error message already explains the problem; don't repeat it. */
+.field--invalid .match-hint {
+  display: none;
+}
