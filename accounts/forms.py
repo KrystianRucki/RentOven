@@ -17,6 +17,18 @@ class RegistrationForm(BaseUserCreationForm):
             },
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['first_name'].widget.attrs.update(
+            {'autocomplete': 'given-name', 'placeholder': 'e.g. Anna', 'autofocus': True}
+        )
+        self.fields['email'].widget.attrs.update(
+            {'autocomplete': 'email', 'placeholder': 'you@example.com'}
+        )
+        self.fields['password1'].widget.attrs.update({'autocomplete': 'new-password'})
+        self.fields['password2'].widget.attrs.update({'autocomplete': 'new-password'})
+        self.fields['password2'].help_text = 'Enter the same password again.'
+
     def clean_email(self):
         # Normalize before the uniqueness check, so different letter case is a duplicate.
         return User.objects.normalize_email(self.cleaned_data['email'])

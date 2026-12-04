@@ -1,0 +1,215 @@
+/* ==========================================================================
+   RentOven - forms
+   ========================================================================== */
+
+.form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.field__control {
+  position: relative;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field input::placeholder {
+  color: var(--ink-400);
+}
+
+.field input:hover {
+  border-color: var(--ink-400);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* Help text (Django renders password rules as a list) */
+
+.field__help {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.field__help ul {
+  padding-left: var(--space-4);
+}
+
+.field__help li + li {
+  margin-top: 0.125rem;
+}
+
+/* Errors */
+
+.field__errors {
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--error);
+}
+
+.field__errors li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.field__errors li::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--error);
+  border-radius: 50%;
+}
+
+.field--invalid input {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field--invalid input:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.25);
+}
+
+/* Alerts */
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+}
+
+.alert--error {
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+}
+
+/* Show / hide password (added by register.js) */
+
+.field__control--password input {
+  padding-right: 4.5rem;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  transform: translateY(-50%);
+  min-width: 3.5rem;
+  padding: var(--space-1) var(--space-2);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.password-toggle:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Password strength meter (added by register.js) */
+
+.strength {
+  --strength-color: var(--error);
+  display: grid;
+  gap: var(--space-1);
+}
+
+.strength.is-fair {
+  --strength-color: #c7782f;
+}
+
+.strength.is-good {
+  --strength-color: var(--brick-500);
+}
+
+.strength.is-strong {
+  --strength-color: var(--success);
+}
+
+.strength__bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-1);
+}
+
+.strength__bar span {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--cream-300);
+  transition: background var(--transition);
+}
+
+.strength__bar span:first-child,
+.strength[data-level="2"] .strength__bar span:nth-child(-n + 2),
+.strength[data-level="3"] .strength__bar span:nth-child(-n + 3),
+.strength[data-level="4"] .strength__bar span:nth-child(-n + 4) {
+  background: var(--strength-color);
+}
+
+.strength__label {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+/* Password match hint (added by register.js) */
+
+.match-hint {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.match-hint::before {
+  content: "\2715";
+  margin-right: var(--space-1);
+}
+
+.match-hint.is-ok {
+  color: var(--success);
+}
+
+.match-hint.is-ok::before {
+  content: "\2713";
+}
+
+/* An error message already explains the problem; don't repeat it. */
+.field--invalid .match-hint {
+  display: none;
+}
