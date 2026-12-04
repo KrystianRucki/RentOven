@@ -1,0 +1,41 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}RentOven{% endblock %} | RentOven</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="{% url 'accounts:register' %}">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="brand__name">RentOven</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        {% block nav %}
+          <a class="site-nav__link" href="{% url 'accounts:register' %}">Create account</a>
+        {% endblock %}
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="site-main">
+    <div class="container">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>RentOven &middot; ceramic firing orders</p>
+    </div>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
