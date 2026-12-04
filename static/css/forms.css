@@ -1,0 +1,117 @@
+/* ==========================================================================
+   RentOven - forms
+   ========================================================================== */
+
+.form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.field__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.field__control {
+  position: relative;
+}
+
+.field input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  font: inherit;
+  color: var(--color-text);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field input::placeholder {
+  color: var(--ink-400);
+}
+
+.field input:hover {
+  border-color: var(--ink-400);
+}
+
+.field input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* Help text (Django renders password rules as a list) */
+
+.field__help {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.field__help ul {
+  padding-left: var(--space-4);
+}
+
+.field__help li + li {
+  margin-top: 0.125rem;
+}
+
+/* Errors */
+
+.field__errors {
+  list-style: none;
+  padding: 0;
+  font-size: var(--text-sm);
+  color: var(--error);
+}
+
+.field__errors li {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+}
+
+.field__errors li::before {
+  content: "!";
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--error);
+  border-radius: 50%;
+}
+
+.field--invalid input {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.field--invalid input:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.25);
+}
+
+/* Alerts */
+
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-6);
+}
+
+.alert--error {
+  color: var(--error);
+  background: var(--error-bg);
+  border: 1px solid rgba(179, 38, 30, 0.25);
+}
