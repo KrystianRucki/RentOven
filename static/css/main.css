@@ -290,6 +290,15 @@ a:hover {
   margin-bottom: var(--space-6);
 }
 
+.card__footer {
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: center;
+}
+
 @media (max-width: 480px) {
   .site-main {
     padding: var(--space-6) 0;
