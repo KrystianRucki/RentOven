@@ -110,6 +110,11 @@
   margin-bottom: var(--space-6);
 }
 
+/* Inside a form the grid gap already spaces the alert. */
+.form > .alert {
+  margin-bottom: 0;
+}
+
 .alert--success {
   color: var(--success);
   background: #edf4ee;
