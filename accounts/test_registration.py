@@ -1,4 +1,4 @@
-from django.contrib.auth import authenticate, get_user_model
+from django.contrib.auth import SESSION_KEY, authenticate, get_user_model
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -40,12 +40,14 @@ class RegistrationTests(TestCase):
     def test_valid_registration_creates_account_usable_for_login(self):
         response = self.client.post(self.url, self.data(email='Anna@Example.com'), follow=True)
 
-        self.assertRedirects(response, reverse('accounts:register_done'))
-        self.assertContains(response, 'Account created')
+        self.assertRedirects(response, reverse('home'))
+        self.assertContains(response, 'Welcome, Anna! Your account has been created.')
+        self.assertContains(response, 'Hello, Anna')
         user = User.objects.get(email='anna@example.com')
         self.assertEqual(user.first_name, 'Anna')
         self.assertNotIn(PASSWORD, user.password)
         self.assertEqual(authenticate(username='anna@example.com', password=PASSWORD), user)
+        self.assertEqual(self.client.session[SESSION_KEY], str(user.pk))
 
     def test_duplicate_email_is_rejected_regardless_of_case(self):
         User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)

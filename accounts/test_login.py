@@ -80,9 +80,9 @@ class LoginTests(TestCase):
         self.assertNotEqual(self.client.session.session_key, before)
 
     def test_safe_next_url_is_followed(self):
-        response = self.login(next='/accounts/register/done/')
+        response = self.login(next='/accounts/register/')
 
-        self.assertRedirects(response, '/accounts/register/done/')
+        self.assertRedirects(response, '/accounts/register/')
 
     def test_external_next_url_is_ignored(self):
         response = self.login(next='https://evil.example.com/')

@@ -306,32 +306,3 @@ a:hover {
     animation: none !important;
   }
 }
-
-/* Status pages (e.g. "Account created") ------------------------------------ */
-
-.status {
-  text-align: center;
-}
-
-.status__icon {
-  display: grid;
-  place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin: 0 auto var(--space-4);
-  color: var(--cream-50);
-  background: var(--color-accent);
-  border-radius: 50%;
-  animation: pop-in 320ms ease-out both;
-}
-
-@keyframes pop-in {
-  from {
-    transform: scale(0.6);
-    opacity: 0;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
