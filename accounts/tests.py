@@ -81,6 +81,11 @@ class UserModelTests(TestCase):
         self.assertIsNotNone(authenticate(username='anna@example.com', password=PASSWORD))
         self.assertIsNone(authenticate(username='anna@example.com', password='wrong-password'))
 
+    def test_authentication_ignores_email_case_and_whitespace(self):
+        user = User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)
+
+        self.assertEqual(authenticate(username=' Anna@Example.COM ', password=PASSWORD), user)
+
 
 class UserAdminTests(TestCase):
     def setUp(self):

@@ -96,6 +96,11 @@ DATABASES = {
 
 AUTH_USER_MODEL = 'accounts.User'
 
+# Authentication flow
+LOGIN_URL = 'accounts:login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'accounts:login'
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',

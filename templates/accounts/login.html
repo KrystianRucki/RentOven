@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+  <section class="card card--narrow" aria-labelledby="login-title">
+    <h1 id="login-title" class="card__title">Sign in</h1>
+    <p class="card__lead">Sign in to send ceramics for firing and check your orders.</p>
+
+    <form method="post" class="form" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_fields.html" with form=form %}
+      <input type="hidden" name="next" value="{{ next }}">
+
+      <button type="submit" class="button button--block">Sign in</button>
+    </form>
+
+    <p class="card__footer">New to RentOven? <a href="{% url 'accounts:register' %}">Create an account</a></p>
+  </section>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/password-toggle.js' %}" defer></script>
+{% endblock %}

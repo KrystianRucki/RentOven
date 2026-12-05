@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+  <section class="card card--narrow" aria-labelledby="home-title">
+    {% if user.is_authenticated %}
+      <h1 id="home-title" class="card__title">Hello, {{ user.first_name }}</h1>
+      <p class="card__lead">You are signed in as {{ user.email }}.</p>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="button button--ghost">Sign out</button>
+      </form>
+    {% else %}
+      <h1 id="home-title" class="card__title">Welcome to RentOven</h1>
+      <p class="card__lead">Send your ceramics for firing and track every order in one place.</p>
+      <a class="button" href="{% url 'accounts:login' %}">Sign in</a>
+      <a class="button button--ghost" href="{% url 'accounts:register' %}">Create account</a>
+    {% endif %}
+  </section>
+{% endblock %}

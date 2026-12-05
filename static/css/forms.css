@@ -110,13 +110,33 @@
   margin-bottom: var(--space-6);
 }
 
+/* Inside a form the grid gap already spaces the alert. */
+.form > .alert {
+  margin-bottom: 0;
+}
+
+.alert--success {
+  color: var(--success);
+  background: #edf4ee;
+  border: 1px solid rgba(63, 107, 74, 0.25);
+}
+
+.messages {
+  max-width: 28rem;
+  margin: 0 auto var(--space-6);
+}
+
+.messages .alert {
+  margin-bottom: var(--space-2);
+}
+
 .alert--error {
   color: var(--error);
   background: var(--error-bg);
   border: 1px solid rgba(179, 38, 30, 0.25);
 }
 
-/* Show / hide password (added by register.js) */
+/* Show / hide password (added by password-toggle.js) */
 
 .field__control--password input {
   padding-right: 4.5rem;
