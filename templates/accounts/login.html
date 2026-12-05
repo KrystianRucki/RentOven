@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in{% endblock %}
+
+{% block content %}
+  <section class="card card--narrow" aria-labelledby="login-title">
+    <h1 id="login-title" class="card__title">Sign in</h1>
+
+    <form method="post" class="form">
+      {% csrf_token %}
+      {{ form.as_div }}
+      <input type="hidden" name="next" value="{{ next }}">
+      <button type="submit" class="button button--block">Sign in</button>
+    </form>
+  </section>
+{% endblock %}

@@ -1,4 +1,4 @@
-from django.contrib.auth.forms import BaseUserCreationForm
+from django.contrib.auth.forms import AuthenticationForm, BaseUserCreationForm
 
 from .models import User
 
@@ -32,3 +32,19 @@ class RegistrationForm(BaseUserCreationForm):
     def clean_email(self):
         # Normalize before the uniqueness check, so different letter case is a duplicate.
         return User.objects.normalize_email(self.cleaned_data['email'])
+
+
+class LoginForm(AuthenticationForm):
+    """Sign-in form: e-mail address + password."""
+
+    error_messages = {
+        'invalid_login': 'Incorrect e-mail address or password.',
+        'inactive': 'This account is inactive.',
+    }
+
+    def __init__(self, request=None, *args, **kwargs):
+        super().__init__(request, *args, **kwargs)
+        self.fields['username'].widget.attrs.update(
+            {'autocomplete': 'email', 'placeholder': 'you@example.com'}
+        )
+        self.fields['password'].widget.attrs.update({'autocomplete': 'current-password'})
