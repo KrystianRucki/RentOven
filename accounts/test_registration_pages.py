@@ -15,9 +15,10 @@ class RegistrationPageRenderingTests(TestCase):
         self.assertContains(response, 'css/main.css')
         self.assertContains(response, 'css/forms.css')
         self.assertContains(response, 'js/register.js')
+        self.assertContains(response, 'js/password-toggle.js')
 
     def test_static_assets_exist(self):
-        for path in ('css/main.css', 'css/forms.css', 'js/register.js'):
+        for path in ('css/main.css', 'css/forms.css', 'js/register.js', 'js/password-toggle.js'):
             with self.subTest(path=path):
                 self.assertIsNotNone(finders.find(path))
 

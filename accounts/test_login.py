@@ -30,6 +30,18 @@ class LoginTests(TestCase):
         self.assertEqual(list(response.context['form'].fields), ['username', 'password'])
         self.assertEqual(response.context['form'].fields['username'].label, 'Email address')
 
+    def test_login_page_uses_shared_field_markup(self):
+        response = self.client.get(self.url)
+
+        self.assertTemplateUsed(response, 'includes/form_fields.html')
+        self.assertContains(response, 'class="field__label" for="id_username"')
+        self.assertContains(response, 'js/password-toggle.js')
+
+    def test_invalid_login_error_is_shown_in_alert(self):
+        response = self.login(password='wrong-password')
+
+        self.assertContains(response, '<div class="alert alert--error" role="alert">')
+
     def test_valid_credentials_log_in_and_redirect_home(self):
         response = self.login()
 

@@ -131,7 +131,7 @@
   border: 1px solid rgba(179, 38, 30, 0.25);
 }
 
-/* Show / hide password (added by register.js) */
+/* Show / hide password (added by password-toggle.js) */
 
 .field__control--password input {
   padding-right: 4.5rem;
