@@ -42,10 +42,10 @@ class LoginTests(TestCase):
 
         self.assertContains(response, '<div class="alert alert--error" role="alert">')
 
-    def test_valid_credentials_log_in_and_redirect_home(self):
+    def test_valid_credentials_log_in_and_redirect_to_panel(self):
         response = self.login()
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
         self.assert_logged_in()
 
     def test_email_is_case_insensitive(self):
@@ -99,14 +99,14 @@ class LoginTests(TestCase):
     def test_external_next_url_is_ignored(self):
         response = self.login(next='https://evil.example.com/')
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
 
     def test_signed_in_user_is_redirected_away_from_login_page(self):
         self.client.force_login(self.user)
 
         response = self.client.get(self.url)
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
 
     def test_csrf_token_is_required(self):
         client = Client(enforce_csrf_checks=True)

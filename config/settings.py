@@ -98,7 +98,7 @@ AUTH_USER_MODEL = 'accounts.User'
 
 # Authentication flow
 LOGIN_URL = 'accounts:login'
-LOGIN_REDIRECT_URL = 'home'
+LOGIN_REDIRECT_URL = 'panel'
 LOGOUT_REDIRECT_URL = 'accounts:login'
 
 AUTH_PASSWORD_VALIDATORS = [

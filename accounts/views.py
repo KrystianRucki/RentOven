@@ -1,10 +1,11 @@
 from django.contrib import messages
 from django.contrib.auth import login
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.contrib.auth.views import LoginView as BaseLoginView
 from django.urls import reverse_lazy
 from django.utils.decorators import method_decorator
 from django.views.decorators.debug import sensitive_post_parameters
-from django.views.generic import CreateView
+from django.views.generic import CreateView, TemplateView
 
 from .forms import LoginForm, RegistrationForm
 
@@ -27,3 +28,9 @@ class LoginView(BaseLoginView):
     form_class = LoginForm
     template_name = 'accounts/login.html'
     redirect_authenticated_user = True
+
+
+class PanelView(LoginRequiredMixin, TemplateView):
+    """Customer panel. Anonymous visitors are sent to the login page and back here after signing in."""
+
+    template_name = 'accounts/panel.html'
