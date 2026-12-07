@@ -143,7 +143,7 @@ class HomePageTests(TestCase):
         self.assertContains(response, reverse('accounts:login'))
         self.assertContains(response, reverse('accounts:register'))
 
-    def test_signed_in_user_is_greeted_and_can_sign_out(self):
+    def test_signed_in_user_is_greeted_and_pointed_to_panel(self):
         user = User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)
         self.client.force_login(user)
 
@@ -151,4 +151,4 @@ class HomePageTests(TestCase):
 
         self.assertContains(response, 'Hello, Anna')
         self.assertContains(response, 'anna@example.com')
-        self.assertContains(response, f'action="{reverse("accounts:logout")}"')
+        self.assertContains(response, f'href="{reverse("panel")}"')
