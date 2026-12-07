@@ -15,7 +15,7 @@ from .forms import LoginForm, RegistrationForm
 class RegisterView(CreateView):
     form_class = RegistrationForm
     template_name = 'accounts/register.html'
-    success_url = reverse_lazy('home')
+    success_url = reverse_lazy('panel')
 
     def dispatch(self, request, *args, **kwargs):
         # A signed-in customer has no reason to create another account.
@@ -25,7 +25,7 @@ class RegisterView(CreateView):
 
     def form_valid(self, form):
         response = super().form_valid(form)
-        # Sign the new customer in straight away, so they land on the home page logged in.
+        # Sign the new customer in straight away, so they land on their panel logged in.
         login(self.request, self.object)
         messages.success(self.request, f'Welcome, {self.object.first_name}! Your account has been created.')
         return response

@@ -57,11 +57,12 @@ class RegistrationPageRenderingTests(TestCase):
         self.assertContains(response, 'value="anna@example.com"')
         self.assertNotContains(response, 'Secret-123x')
 
-    def test_success_message_is_shown_once_on_home_page(self):
+    def test_success_message_is_shown_once_on_panel(self):
         data = {'first_name': 'Anna', 'email': 'anna@example.com',
                 'password1': 'Str0ng-Passw0rd!', 'password2': 'Str0ng-Passw0rd!'}
 
         response = self.client.post(self.url, data, follow=True)
 
         self.assertContains(response, 'class="alert alert--success"')
-        self.assertNotContains(self.client.get(reverse('home')), 'alert--success')
+        self.assertTemplateUsed(response, 'accounts/panel.html')
+        self.assertNotContains(self.client.get(reverse('panel')), 'alert--success')
