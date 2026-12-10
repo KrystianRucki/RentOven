@@ -38,6 +38,15 @@ class NavbarTests(TestCase):
         self.assertContains(response, f'class="site-nav__logout" method="post" action="{reverse("accounts:logout")}"')
         self.assertNotContains(response, f'href="{reverse("accounts:register")}"')
 
+    def test_user_name_comes_first_in_signed_in_navbar(self):
+        self.client.force_login(self.user)
+
+        html = self.client.get(reverse('home')).content.decode()
+
+        name = html.index('class="site-nav__user"')
+        self.assertLess(name, html.index(f'href="{reverse("panel")}"'))
+        self.assertLess(name, html.index('class="site-nav__logout"'))
+
     def test_current_page_is_marked_in_navbar(self):
         self.client.force_login(self.user)
 
