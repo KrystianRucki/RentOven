@@ -40,7 +40,7 @@ class RegistrationTests(TestCase):
     def test_valid_registration_creates_account_usable_for_login(self):
         response = self.client.post(self.url, self.data(email='Anna@Example.com'), follow=True)
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
         self.assertContains(response, 'Welcome, Anna! Your account has been created.')
         self.assertContains(response, 'Hello, Anna')
         user = User.objects.get(email='anna@example.com')

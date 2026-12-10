@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Your panel{% endblock %}
+
+{% block content %}
+  <section class="panel" aria-labelledby="panel-title">
+    <header class="panel__header">
+      <div>
+        <h1 id="panel-title" class="card__title">Hello, {{ user.first_name }}</h1>
+        <p class="panel__meta">Signed in as {{ user.email }}</p>
+      </div>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="button button--ghost">Sign out</button>
+      </form>
+    </header>
+
+    <div class="card">
+      <h2 class="panel__section-title">Your firing orders</h2>
+      <p class="empty-state">You have no orders yet. Ordering a firing will be available here soon.</p>
+    </div>
+  </section>
+{% endblock %}

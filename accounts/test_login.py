@@ -42,10 +42,10 @@ class LoginTests(TestCase):
 
         self.assertContains(response, '<div class="alert alert--error" role="alert">')
 
-    def test_valid_credentials_log_in_and_redirect_home(self):
+    def test_valid_credentials_log_in_and_redirect_to_panel(self):
         response = self.login()
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
         self.assert_logged_in()
 
     def test_email_is_case_insensitive(self):
@@ -92,21 +92,21 @@ class LoginTests(TestCase):
         self.assertNotEqual(self.client.session.session_key, before)
 
     def test_safe_next_url_is_followed(self):
-        response = self.login(next='/accounts/register/')
+        response = self.login(next=reverse('home'))
 
-        self.assertRedirects(response, '/accounts/register/')
+        self.assertRedirects(response, reverse('home'))
 
     def test_external_next_url_is_ignored(self):
         response = self.login(next='https://evil.example.com/')
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
 
     def test_signed_in_user_is_redirected_away_from_login_page(self):
         self.client.force_login(self.user)
 
         response = self.client.get(self.url)
 
-        self.assertRedirects(response, reverse('home'))
+        self.assertRedirects(response, reverse('panel'))
 
     def test_csrf_token_is_required(self):
         client = Client(enforce_csrf_checks=True)
@@ -143,7 +143,7 @@ class HomePageTests(TestCase):
         self.assertContains(response, reverse('accounts:login'))
         self.assertContains(response, reverse('accounts:register'))
 
-    def test_signed_in_user_is_greeted_and_can_sign_out(self):
+    def test_signed_in_user_is_greeted_and_pointed_to_panel(self):
         user = User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)
         self.client.force_login(user)
 
@@ -151,4 +151,4 @@ class HomePageTests(TestCase):
 
         self.assertContains(response, 'Hello, Anna')
         self.assertContains(response, 'anna@example.com')
-        self.assertContains(response, f'action="{reverse("accounts:logout")}"')
+        self.assertContains(response, f'href="{reverse("panel")}"')
