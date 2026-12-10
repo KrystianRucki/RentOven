@@ -11,19 +11,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a class="brand" href="{% url 'home' %}">
-        <span class="brand__mark" aria-hidden="true"></span>
-        <span class="brand__name">RentOven</span>
-      </a>
-      <nav class="site-nav" aria-label="Main">
-        {% block nav %}
-          <a class="site-nav__link" href="{% url 'accounts:register' %}">Create account</a>
-        {% endblock %}
-      </nav>
-    </div>
-  </header>
+  {% include "includes/navbar.html" %}
 
   <main id="main" class="site-main">
     <div class="container">
