@@ -324,10 +324,6 @@ a:hover {
 }
 
 .panel__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-4);
   margin-bottom: var(--space-6);
 }
 
@@ -347,10 +343,4 @@ a:hover {
   border-radius: var(--radius-md);
   color: var(--color-muted);
   text-align: center;
-}
-
-@media (max-width: 480px) {
-  .panel__header {
-    flex-direction: column;
-  }
 }
