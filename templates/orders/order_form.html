@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}New order{% endblock %}
+
+{% comment %}Bare markup for TASK-04.3; the layout, popup and styling come in TASK-04.4.{% endcomment %}
+{% block content %}
+  <section class="card card--narrow" aria-labelledby="order-form-title">
+    <h1 id="order-form-title" class="card__title">New firing order</h1>
+
+    <form method="post" class="form" novalidate>
+      {% csrf_token %}
+      {% include "includes/form_fields.html" with form=form %}
+
+      <button type="submit" class="button button--block">Place order</button>
+    </form>
+  </section>
+{% endblock %}

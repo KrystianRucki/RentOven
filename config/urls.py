@@ -10,4 +10,5 @@ urlpatterns = [
     path('panel/', PanelView.as_view(), name='panel'),
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
+    path('orders/', include('orders.urls')),
 ]

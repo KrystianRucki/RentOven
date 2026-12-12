@@ -1,0 +1,39 @@
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import CreateView, DetailView
+
+from .forms import OrderForm
+from .models import Order
+
+
+class CustomerOrderMixin(LoginRequiredMixin):
+    """Only signed-in customers, and only their own orders: anyone else's order is a 404."""
+
+    def get_queryset(self):
+        return Order.objects.filter(customer=self.request.user)
+
+
+class OrderDetailView(CustomerOrderMixin, DetailView):
+    """The order page: confirmation right after ordering, later also status, weight, price and timer."""
+
+    model = Order
+    template_name = 'orders/order_detail.html'
+    context_object_name = 'order'
+
+
+class OrderCreateView(LoginRequiredMixin, CreateView):
+    """New firing order for the signed-in customer; afterwards the customer lands on the order page."""
+
+    model = Order
+    form_class = OrderForm
+    template_name = 'orders/order_form.html'
+
+    def form_valid(self, form):
+        # The owner always comes from the session, never from the submitted data.
+        form.instance.customer = self.request.user
+        response = super().form_valid(form)
+        messages.success(self.request, 'Order received. We will let you know here when its status changes.')
+        return response
+
+    def get_success_url(self):
+        return self.object.get_absolute_url()

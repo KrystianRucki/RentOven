@@ -123,10 +123,10 @@ class OrderValidationTests(TestCase):
 
     def test_item_count_and_sizes_outside_range_are_invalid(self):
         cases = {
-            'item_count': [0, 101],
-            'package_length_cm': [0, 201],
-            'package_width_cm': [0, 201],
-            'package_height_cm': [0, 201],
+            'item_count': [0, 11],
+            'package_length_cm': [0, 51],
+            'package_width_cm': [0, 51],
+            'package_height_cm': [0, 51],
         }
         for field, values in cases.items():
             for value in values:
@@ -152,7 +152,7 @@ class OrderValidationTests(TestCase):
             self.build(status='LOST').save()
 
     def test_database_rejects_out_of_range_values(self):
-        for field, value in [('item_count', 0), ('item_count', 101), ('package_height_cm', 0), ('package_width_cm', 201)]:
+        for field, value in [('item_count', 0), ('item_count', 11), ('package_height_cm', 0), ('package_width_cm', 51)]:
             with self.subTest(field=field, value=value):
                 with self.assertRaises(IntegrityError), transaction.atomic():
                     self.build(**{field: value}).save()

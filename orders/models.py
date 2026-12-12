@@ -3,9 +3,10 @@ from django.conf import settings
 from django.core.validators import MaxLengthValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
+from django.urls import reverse
 
-MAX_ITEMS = 100
-MAX_PACKAGE_SIDE_CM = 200
+MAX_ITEMS = 10
+MAX_PACKAGE_SIDE_CM = 50
 MAX_NOTES_LENGTH = 1000
 
 
@@ -88,6 +89,9 @@ class Order(models.Model):
 
     def __str__(self):
         return self.number or f'Order #{self.pk}'
+
+    def get_absolute_url(self):
+        return reverse('orders:detail', args=[self.pk])
 
     @property
     def package_dimensions(self):
