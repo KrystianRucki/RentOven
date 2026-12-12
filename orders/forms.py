@@ -2,7 +2,7 @@ from django import forms
 from django.conf import settings
 from django.core.validators import MaxValueValidator, MinValueValidator
 
-from .models import MAX_ITEMS, MAX_NOTES_LENGTH, MAX_PACKAGE_SIDE_CM, Order
+from .models import MAX_ITEMS, MAX_NOTES_LENGTH, MAX_PACKAGE_SIDE_CM, FiringType, Order
 
 PACKAGE_SIDES = {
     'package_length_cm': 'length',
@@ -38,8 +38,9 @@ class OrderForm(forms.ModelForm):
 
     class Meta:
         model = Order
-        fields = ('item_count', 'package_length_cm', 'package_width_cm', 'package_height_cm', 'notes')
+        fields = ('firing_type', 'item_count', 'package_length_cm', 'package_width_cm', 'package_height_cm', 'notes')
         labels = {
+            'firing_type': 'Firing type',
             'item_count': 'Number of items',
             'package_length_cm': 'Length',
             'package_width_cm': 'Width',
@@ -47,6 +48,7 @@ class OrderForm(forms.ModelForm):
             'notes': 'Notes',
         }
         help_texts = {
+            'firing_type': '',
             'item_count': f'How many pieces are in the package, up to {MAX_ITEMS}.',
             'package_length_cm': '',
             'package_width_cm': '',
@@ -54,8 +56,20 @@ class OrderForm(forms.ModelForm):
             'notes': f'Optional, up to {MAX_NOTES_LENGTH} characters.',
         }
 
+        widgets = {
+            'firing_type': forms.RadioSelect,
+        }
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
+        firing = self.fields['firing_type']
+        firing.queryset = FiringType.objects.all()
+        firing.empty_label = None  # radio buttons: no "---------" option
+        firing.error_messages.update({
+            'required': 'Choose a firing type.',
+            'invalid_choice': 'Choose one of the firing types listed.',
+        })
 
         items = self.fields['item_count']
         _limit(items, 1, MAX_ITEMS)

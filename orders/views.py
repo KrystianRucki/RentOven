@@ -31,7 +31,7 @@ class OrderLabelView(CustomerOrderMixin, SingleObjectMixin, View):
     model = Order
 
     def get_queryset(self):
-        return super().get_queryset().select_related('customer')
+        return super().get_queryset().select_related('customer', 'firing_type')
 
     def get(self, request, *args, **kwargs):
         order = self.get_object()
