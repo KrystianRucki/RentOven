@@ -1,9 +1,12 @@
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import CreateView, DetailView
+from django.http import FileResponse
+from django.views.generic import CreateView, DetailView, View
+from django.views.generic.detail import SingleObjectMixin
 
 from .forms import OrderForm
+from .labels import build_label
 from .models import MAX_ITEMS, MAX_PACKAGE_SIDE_CM, Order
 
 
@@ -20,6 +23,24 @@ class OrderDetailView(CustomerOrderMixin, DetailView):
     model = Order
     template_name = 'orders/order_detail.html'
     context_object_name = 'order'
+
+
+class OrderLabelView(CustomerOrderMixin, SingleObjectMixin, View):
+    """Download the order's A6 package label. The PDF is built on the fly from the current order data."""
+
+    model = Order
+
+    def get_queryset(self):
+        return super().get_queryset().select_related('customer')
+
+    def get(self, request, *args, **kwargs):
+        order = self.get_object()
+        return FileResponse(
+            build_label(order),
+            as_attachment=True,
+            filename=f'{order.number}-label.pdf',
+            content_type='application/pdf',
+        )
 
 
 class OrderCreateView(LoginRequiredMixin, CreateView):
