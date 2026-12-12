@@ -3,7 +3,7 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView, DetailView
 
 from .forms import OrderForm
-from .models import Order
+from .models import MAX_ITEMS, MAX_PACKAGE_SIDE_CM, Order
 
 
 class CustomerOrderMixin(LoginRequiredMixin):
@@ -34,6 +34,12 @@ class OrderCreateView(LoginRequiredMixin, CreateView):
         response = super().form_valid(form)
         messages.success(self.request, 'Order received. We will let you know here when its status changes.')
         return response
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['max_items'] = MAX_ITEMS
+        context['max_package_side_cm'] = MAX_PACKAGE_SIDE_CM
+        return context
 
     def get_success_url(self):
         return self.object.get_absolute_url()

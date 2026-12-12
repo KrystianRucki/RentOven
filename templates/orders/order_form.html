@@ -1,17 +1,34 @@
 {% extends "base.html" %}
+{% load static %}
 
 {% block title %}New order{% endblock %}
 
-{% comment %}Bare markup for TASK-04.3; the layout, popup and styling come in TASK-04.4.{% endcomment %}
 {% block content %}
   <section class="card card--narrow" aria-labelledby="order-form-title">
     <h1 id="order-form-title" class="card__title">New firing order</h1>
+    <p class="card__lead">Tell us what you are sending. You will get an order page where you can follow its status.</p>
 
-    <form method="post" class="form" novalidate>
+    <form method="post" class="form" novalidate data-order-form>
       {% csrf_token %}
-      {% include "includes/form_fields.html" with form=form %}
+      {% include "includes/form_errors.html" with form=form %}
 
-      <button type="submit" class="button button--block">Place order</button>
+      {% include "includes/form_field.html" with field=form.item_count %}
+
+      <fieldset class="field-group" aria-describedby="package-size-help">
+        <legend class="field__label">Package size</legend>
+        <div class="field-row">
+          {% include "includes/form_field.html" with field=form.package_length_cm unit="cm" %}
+          {% include "includes/form_field.html" with field=form.package_width_cm unit="cm" %}
+          {% include "includes/form_field.html" with field=form.package_height_cm unit="cm" %}
+        </div>
+        <p class="field__help" id="package-size-help">Approximate outside size of the box, up to {{ max_package_side_cm }} cm each side.</p>
+      </fieldset>
+
+      {% include "includes/form_field.html" with field=form.notes %}
+
+      <button type="submit" class="button button--block" data-submit>Place order</button>
     </form>
+
+    <p class="card__footer">Changed your mind? <a href="{% url 'panel' %}">Back to your panel</a></p>
   </section>
 {% endblock %}
