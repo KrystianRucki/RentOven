@@ -31,4 +31,23 @@
 
     <p class="card__footer">Changed your mind? <a href="{% url 'panel' %}">Back to your panel</a></p>
   </section>
+
+  {# Opened by order-form.js when more than max_items are entered. Without JS the server shows the same message. #}
+  <dialog class="dialog" id="item-limit-dialog" aria-labelledby="item-limit-title" aria-describedby="item-limit-text" data-item-limit-dialog data-max-items="{{ max_items }}">
+    <h2 id="item-limit-title" class="dialog__title">That's more than {{ max_items }} items</h2>
+    <div id="item-limit-text" class="dialog__body">
+      <p>One order can hold up to {{ max_items }} items. For a larger batch please get in touch and we will arrange it with you.</p>
+      <ul class="dialog__contact">
+        <li><a href="mailto:{{ workshop_email }}">{{ workshop_email }}</a></li>
+        {% if workshop_phone %}<li><a href="tel:{{ workshop_phone|cut:' ' }}">{{ workshop_phone }}</a></li>{% endif %}
+      </ul>
+    </div>
+    <form method="dialog" class="dialog__actions">
+      <button type="submit" class="button" autofocus>OK, change the number</button>
+    </form>
+  </dialog>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/order-form.js' %}" defer></script>
 {% endblock %}

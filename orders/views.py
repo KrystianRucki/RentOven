@@ -1,3 +1,4 @@
+from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import CreateView, DetailView
@@ -39,6 +40,8 @@ class OrderCreateView(LoginRequiredMixin, CreateView):
         context = super().get_context_data(**kwargs)
         context['max_items'] = MAX_ITEMS
         context['max_package_side_cm'] = MAX_PACKAGE_SIDE_CM
+        context['workshop_email'] = settings.WORKSHOP_EMAIL
+        context['workshop_phone'] = settings.WORKSHOP_PHONE
         return context
 
     def get_success_url(self):
