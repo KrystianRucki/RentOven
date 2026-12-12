@@ -53,10 +53,20 @@ python manage.py runserver
 
 The app is available at http://127.0.0.1:8000/. The database is a local SQLite file (`db.sqlite3`, not committed).
 
-Run tests:
+Run tests (they also need the test-only packages):
 
 ```bash
+pip install -r requirements-dev.txt
 python manage.py test
 ```
 
-Optional environment variables: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` (`1`/`0`), `DJANGO_ALLOWED_HOSTS` (comma separated).
+Optional environment variables: `DJANGO_SECRET_KEY`, `DJANGO_DEBUG` (`1`/`0`), `DJANGO_ALLOWED_HOSTS` (comma separated), `RENTOVEN_WORKSHOP_EMAIL`, `RENTOVEN_WORKSHOP_PHONE`.
+
+### Dependencies and licences
+
+| Component | Used for | Licence |
+|---|---|---|
+| [Django](https://www.djangoproject.com/) | web framework | BSD-3-Clause |
+| [reportlab](https://www.reportlab.com/opensource/) | building the A6 package label PDF and its Code128 barcode | BSD |
+| [pypdf](https://pypi.org/project/pypdf/) | tests only: reading text back from generated labels (`requirements-dev.txt`) | BSD-3-Clause |
+| [DejaVu Sans](https://dejavu-fonts.github.io/) 2.37, regular and bold (`orders/fonts/`) | label font with Polish letters | Bitstream Vera / DejaVu licence, free to use and redistribute (`orders/fonts/DejaVu-LICENSE.txt`) |
