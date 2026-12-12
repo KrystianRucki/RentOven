@@ -2,7 +2,7 @@
 
 {% block title %}{{ order }}{% endblock %}
 
-{% comment %}Bare markup for TASK-04.3; the layout comes in TASK-04.4.{% endcomment %}
+{% comment %}Plain layout for now; the full order page comes with RO-05.{% endcomment %}
 {% block content %}
   <section class="card card--narrow" aria-labelledby="order-title">
     <h1 id="order-title" class="card__title">{{ order }}</h1>
@@ -23,5 +23,11 @@
       <dt>Created</dt>
       <dd>{{ order.created_at|date:"j M Y, H:i" }}</dd>
     </dl>
+
+    <div class="order-label">
+      <h2 class="order-label__title">Package label</h2>
+      <p class="order-label__text">Print the label (A6, or on A4 and cut it out), stick it on the package and send it to the workshop.</p>
+      <a class="button button--block" href="{% url 'orders:label' order.pk %}" download>Download label (PDF)</a>
+    </div>
   </section>
 {% endblock %}

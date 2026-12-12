@@ -77,11 +77,9 @@ class OrderModelTests(TestCase):
 
         self.assertEqual(order.package_dimensions, '40 × 30 × 25 cm')
 
-    def test_string_is_number_or_fallback(self):
-        order = make_order(self.anna)
-        self.assertEqual(str(order), f'Order #{order.pk}')
+    def test_string_is_the_order_number(self):
+        order = make_order(self.anna, number='RO-2026-0001')
 
-        order.number = 'RO-2026-0001'
         self.assertEqual(str(order), 'RO-2026-0001')
 
     def test_order_number_is_unique(self):
@@ -89,12 +87,6 @@ class OrderModelTests(TestCase):
 
         with self.assertRaises(IntegrityError), transaction.atomic():
             make_order(self.bob, number='RO-2026-0001')
-
-    def test_orders_without_number_yet_do_not_clash(self):
-        make_order(self.anna)
-        make_order(self.anna)
-
-        self.assertEqual(Order.objects.filter(number__isnull=True).count(), 2)
 
     def test_customer_with_orders_cannot_be_deleted(self):
         make_order(self.anna)

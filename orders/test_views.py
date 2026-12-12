@@ -159,7 +159,8 @@ class OrderCreateViewTests(TestCase):
         order = Order.objects.get()
         self.assertEqual(order.customer, self.anna)
         self.assertEqual(order.status, Order.Status.NEW)
-        self.assertIsNone(order.number)
+        self.assertNotEqual(order.number, 'RO-HACKED')
+        self.assertRegex(order.number, r'^RO-\d{4}-\d{4}$')
 
     def test_invalid_order_shows_errors_and_keeps_values(self):
         self.client.force_login(self.anna)

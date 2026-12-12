@@ -1,0 +1,3 @@
+# Everything needed to run the test suite, on top of the app's own requirements.
+-r requirements.txt
+pypdf>=5,<6
