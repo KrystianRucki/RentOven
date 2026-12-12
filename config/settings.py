@@ -142,8 +142,10 @@ STATICFILES_DIRS = [BASE_DIR / 'static']
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-# Workshop contact details shown to customers (e.g. when an order is over the item limit).
+# Workshop details shown to customers (item limit message, package label).
 # WORKSHOP_PHONE is optional; leave it empty to show only the e-mail address.
 
+WORKSHOP_NAME = 'RentOven ceramics workshop'
+WORKSHOP_ADDRESS_LINES = ['Kozownice Dolne 256', '32-128']
 WORKSHOP_EMAIL = os.environ.get('RENTOVEN_WORKSHOP_EMAIL', 'wypalanie.ceramiki@rentoven.pl')
 WORKSHOP_PHONE = os.environ.get('RENTOVEN_WORKSHOP_PHONE', '')
