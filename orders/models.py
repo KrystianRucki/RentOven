@@ -1,11 +1,12 @@
 """Firing orders placed by customers."""
 from django.conf import settings
-from django.core.validators import MaxValueValidator, MinValueValidator
+from django.core.validators import MaxLengthValidator, MaxValueValidator, MinValueValidator
 from django.db import models
 from django.db.models import Q
 
 MAX_ITEMS = 100
 MAX_PACKAGE_SIDE_CM = 200
+MAX_NOTES_LENGTH = 1000
 
 
 def _package_side(label):
@@ -46,7 +47,13 @@ class Order(models.Model):
     package_length_cm = _package_side('package length (cm)')
     package_width_cm = _package_side('package width (cm)')
     package_height_cm = _package_side('package height (cm)')
-    notes = models.TextField('notes', max_length=1000, blank=True)
+    # TextField's max_length only limits the form widget, so the validator enforces it on the model too.
+    notes = models.TextField(
+        'notes',
+        max_length=MAX_NOTES_LENGTH,
+        blank=True,
+        validators=[MaxLengthValidator(MAX_NOTES_LENGTH)],
+    )
     status = models.CharField('status', max_length=20, choices=Status.choices, default=Status.NEW)
     created_at = models.DateTimeField('created', auto_now_add=True)
     updated_at = models.DateTimeField('last updated', auto_now=True)
