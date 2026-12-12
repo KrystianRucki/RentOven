@@ -3,7 +3,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from .forms import OrderForm
-from .models import Order
+from .models import FiringType, Order
 
 User = get_user_model()
 
@@ -18,19 +18,24 @@ VALID = {
 }
 
 
+def valid(**changes):
+    """Valid form data with the seeded Bisque firing type, plus any changes."""
+    return {**VALID, 'firing_type': str(FiringType.objects.get(name='Bisque').pk), **changes}
+
+
 class OrderFormValidationTests(TestCase):
     def errors_for(self, **changes):
-        form = OrderForm(data={**VALID, **changes})
+        form = OrderForm(data=valid(**changes))
         self.assertFalse(form.is_valid())
         return form.errors
 
     def test_valid_data_passes(self):
-        self.assertTrue(OrderForm(data=VALID).is_valid())
+        self.assertTrue(OrderForm(data=valid()).is_valid())
 
     def test_form_has_only_customer_editable_fields(self):
         self.assertEqual(
             list(OrderForm().fields),
-            ['item_count', 'package_length_cm', 'package_width_cm', 'package_height_cm', 'notes'],
+            ['firing_type', 'item_count', 'package_length_cm', 'package_width_cm', 'package_height_cm', 'notes'],
         )
 
     def test_limits_at_the_edges_are_accepted(self):
@@ -39,7 +44,7 @@ class OrderFormValidationTests(TestCase):
             {'item_count': '10', 'package_length_cm': '50', 'package_width_cm': '50', 'package_height_cm': '50'},
         ):
             with self.subTest(data=data):
-                self.assertTrue(OrderForm(data={**VALID, **data}).is_valid())
+                self.assertTrue(OrderForm(data=valid(**data)).is_valid())
 
     def test_item_count_errors(self):
         cases = {
@@ -84,12 +89,12 @@ class OrderFormValidationTests(TestCase):
     def test_notes_are_optional_and_trimmed(self):
         for notes, expected in (('', ''), ('   ', ''), ('  Handle with care  ', 'Handle with care')):
             with self.subTest(notes=notes):
-                form = OrderForm(data={**VALID, 'notes': notes})
+                form = OrderForm(data=valid(notes=notes))
                 self.assertTrue(form.is_valid())
                 self.assertEqual(form.cleaned_data['notes'], expected)
 
     def test_notes_over_1000_characters_are_rejected(self):
-        self.assertTrue(OrderForm(data={**VALID, 'notes': 'x' * 1000}).is_valid())
+        self.assertTrue(OrderForm(data=valid(notes='x' * 1000)).is_valid())
 
         errors = self.errors_for(notes='x' * 1001)
 
@@ -111,7 +116,7 @@ class OrderCreateViewTests(TestCase):
         self.assertRedirects(self.client.get(self.url), self.login_url())
 
     def test_anonymous_post_creates_nothing(self):
-        response = self.client.post(self.url, VALID)
+        response = self.client.post(self.url, valid())
 
         self.assertRedirects(response, self.login_url())
         self.assertFalse(Order.objects.exists())
@@ -128,7 +133,7 @@ class OrderCreateViewTests(TestCase):
     def test_valid_order_is_saved_for_current_customer_as_new(self):
         self.client.force_login(self.anna)
 
-        response = self.client.post(self.url, VALID)
+        response = self.client.post(self.url, valid())
 
         order = Order.objects.get()
         self.assertRedirects(response, reverse('orders:detail', args=[order.pk]))
@@ -143,7 +148,7 @@ class OrderCreateViewTests(TestCase):
     def test_order_page_confirms_the_order_once(self):
         self.client.force_login(self.anna)
 
-        response = self.client.post(self.url, VALID, follow=True)
+        response = self.client.post(self.url, valid(), follow=True)
 
         self.assertContains(response, 'Order received.')
         self.assertContains(response, 'New')
@@ -153,7 +158,7 @@ class OrderCreateViewTests(TestCase):
         self.client.force_login(self.anna)
 
         self.client.post(self.url, {
-            **VALID, 'customer': self.bob.pk, 'status': 'COLLECTED', 'number': 'RO-HACKED',
+            **valid(), 'customer': self.bob.pk, 'status': 'COLLECTED', 'number': 'RO-HACKED',
         })
 
         order = Order.objects.get()
@@ -165,7 +170,7 @@ class OrderCreateViewTests(TestCase):
     def test_invalid_order_shows_errors_and_keeps_values(self):
         self.client.force_login(self.anna)
 
-        response = self.client.post(self.url, {**VALID, 'item_count': '12', 'package_width_cm': ''})
+        response = self.client.post(self.url, valid(item_count='12', package_width_cm=''))
 
         self.assertEqual(response.status_code, 200)
         self.assertFalse(Order.objects.exists())
@@ -178,7 +183,7 @@ class OrderCreateViewTests(TestCase):
         client = Client(enforce_csrf_checks=True)
         client.force_login(self.anna)
 
-        response = client.post(self.url, VALID)
+        response = client.post(self.url, valid())
 
         self.assertEqual(response.status_code, 403)
         self.assertFalse(Order.objects.exists())
@@ -190,7 +195,7 @@ class OrderDetailViewTests(TestCase):
         cls.anna = User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)
         cls.bob = User.objects.create_user(email='bob@example.com', first_name='Bob', password=PASSWORD)
         cls.order = Order.objects.create(
-            customer=cls.anna, item_count=6, package_length_cm=40, package_width_cm=30, package_height_cm=25,
+            customer=cls.anna, firing_type=FiringType.objects.get(name='Glaze'), item_count=6, package_length_cm=40, package_width_cm=30, package_height_cm=25,
             notes='<b>fragile</b>',
         )
         cls.url = reverse('orders:detail', args=[cls.order.pk])

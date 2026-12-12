@@ -13,6 +13,7 @@
     return;
   }
 
+  var firingTypes = Array.prototype.slice.call(form.querySelectorAll('[name="firing_type"]'));
   var itemCount = form.querySelector('[name="item_count"]');
   var notes = form.querySelector('[name="notes"]');
   var submitButton = form.querySelector('[data-submit]');
@@ -76,6 +77,12 @@
     });
   });
 
+  firingTypes.forEach(function (radio) {
+    radio.addEventListener('change', function () {
+      clearError(firingTypes[0]);
+    });
+  });
+
   /* --- Checks ------------------------------------------------------------ */
 
   // Returns 'required', 'invalid', 'min_value', 'max_value' or '' for a whole-number input.
@@ -125,6 +132,11 @@
     function fail(input, message) {
       showError(input, message);
       firstInvalid = firstInvalid || input;
+    }
+
+    // Errors for the radio group are attached to its first option.
+    if (firingTypes.length && !firingTypes.some(function (radio) { return radio.checked; })) {
+      fail(firingTypes[0], 'Choose a firing type.');
     }
 
     var itemProblem = numberProblem(itemCount);

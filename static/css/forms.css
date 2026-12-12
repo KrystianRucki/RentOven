@@ -123,6 +123,64 @@
   }
 }
 
+/* Pick one of a few options shown as cards, e.g. firing type */
+
+.choice-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-2);
+  align-items: center;
+  padding: var(--space-3);
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+}
+
+.choice:hover {
+  border-color: var(--ink-400);
+}
+
+.field .choice input {
+  grid-row: span 2;
+  width: 1.125rem;
+  min-height: 0;
+  height: 1.125rem;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--color-accent);
+  box-shadow: none;
+}
+
+.choice__name {
+  font-weight: 700;
+}
+
+.choice__detail {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+}
+
+.choice:has(input:checked) {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.choice:has(input:focus-visible) {
+  box-shadow: var(--focus-ring);
+}
+
+.field--invalid .choice {
+  border-color: var(--error);
+}
+
 /* Help text (Django renders password rules as a list) */
 
 .field__help {

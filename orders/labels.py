@@ -136,6 +136,7 @@ def build_label(order):
 
     label.rule()
     label.caption('Contents')
+    label.text(f'Firing: {order.firing_type.name}, {order.firing_type.temperature_c} °C', font=BOLD, size=9)
     label.text(f'Items: {order.item_count}', size=9)
     label.text(f'Package: {order.package_dimensions}', size=9)
     label.text(f'Ordered: {timezone.localtime(order.created_at):%d.%m.%Y}', size=9)

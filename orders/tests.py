@@ -6,7 +6,7 @@ from django.db.models import ProtectedError
 from django.test import TestCase
 from django.urls import reverse
 
-from .models import Order, OrderStatus
+from .models import FiringType, Order, OrderStatus
 
 User = get_user_model()
 
@@ -14,6 +14,7 @@ User = get_user_model()
 def make_order(customer, **overrides):
     data = {
         'customer': customer,
+        'firing_type': FiringType.objects.get(name='Bisque'),
         'item_count': 6,
         'package_length_cm': 40,
         'package_width_cm': 30,
@@ -104,7 +105,7 @@ class OrderValidationTests(TestCase):
 
     def build(self, **overrides):
         data = {
-            'customer': self.anna, 'item_count': 3,
+            'customer': self.anna, 'firing_type': FiringType.objects.get(name='Bisque'), 'item_count': 3,
             'package_length_cm': 30, 'package_width_cm': 20, 'package_height_cm': 15,
         }
         data.update(overrides)
