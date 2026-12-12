@@ -4,8 +4,8 @@ from django.core.validators import MaxLengthValidator, MaxValueValidator, MinVal
 from django.db import models
 from django.db.models import Q
 
-MAX_ITEMS = 100
-MAX_PACKAGE_SIDE_CM = 200
+MAX_ITEMS = 10
+MAX_PACKAGE_SIDE_CM = 50
 MAX_NOTES_LENGTH = 1000
 
 
