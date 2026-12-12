@@ -310,3 +310,16 @@
 .field--invalid .match-hint {
   display: none;
 }
+
+/* Character counter under a textarea (added by order-form.js) */
+
+.char-counter {
+  font-size: var(--text-sm);
+  color: var(--color-muted);
+  text-align: right;
+}
+
+.char-counter.is-near-limit {
+  color: var(--error);
+  font-weight: 700;
+}
