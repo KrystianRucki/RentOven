@@ -1,13 +1,35 @@
 """Firing orders placed by customers."""
 from django.conf import settings
 from django.core.validators import MaxLengthValidator, MaxValueValidator, MinValueValidator
-from django.db import models
+from django.db import IntegrityError, models, transaction
 from django.db.models import Q
+from django.db.models.functions import Length
 from django.urls import reverse
+from django.utils import timezone
 
 MAX_ITEMS = 10
 MAX_PACKAGE_SIDE_CM = 50
 MAX_NOTES_LENGTH = 1000
+
+NUMBER_ATTEMPTS = 5
+
+
+def order_number_prefix(year):
+    return f'RO-{year}-'
+
+
+def next_order_number(orders, year):
+    """Next number in the year, e.g. RO-2026-0001, RO-2026-0002 ... (more than 4 digits after 9999)."""
+    prefix = order_number_prefix(year)
+    last = (
+        orders.filter(number__startswith=prefix)
+        # Longest first, so RO-2026-10000 counts as later than RO-2026-9999.
+        .order_by(Length('number').desc(), '-number')
+        .values_list('number', flat=True)
+        .first()
+    )
+    sequence = int(last.removeprefix(prefix)) + 1 if last else 1
+    return f'{prefix}{sequence:04d}'
 
 
 def _package_side(label):
@@ -33,8 +55,8 @@ class Order(models.Model):
 
     Status = OrderStatus
 
-    # Filled in by the system when the order is created (TASK-04.5).
-    number = models.CharField('order number', max_length=20, unique=True, null=True, blank=True, editable=False)
+    # Given by the system on the first save, see save(); never typed in by anyone.
+    number = models.CharField('order number', max_length=20, unique=True, blank=True, editable=False)
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.PROTECT,
@@ -86,6 +108,24 @@ class Order(models.Model):
                 name='order_package_size_range',
             ),
         ]
+
+    def save(self, *args, **kwargs):
+        if self.number:
+            return super().save(*args, **kwargs)
+
+        year = timezone.localdate().year
+        for attempt in range(1, NUMBER_ATTEMPTS + 1):
+            self.number = next_order_number(Order.objects.all(), year)
+            try:
+                with transaction.atomic():
+                    return super().save(*args, **kwargs)
+            except IntegrityError:
+                # Two orders saved at the same moment can pick the same number; the unique
+                # column rejects the second one, which then simply takes the next number.
+                taken = Order.objects.filter(number=self.number).exists()
+                self.number = ''
+                if not taken or attempt == NUMBER_ATTEMPTS:
+                    raise
 
     def __str__(self):
         return self.number or f'Order #{self.pk}'
