@@ -3,7 +3,7 @@ from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from .forms import OrderForm
-from .models import Order
+from .models import FiringType, Order
 
 User = get_user_model()
 
@@ -190,7 +190,7 @@ class OrderDetailViewTests(TestCase):
         cls.anna = User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)
         cls.bob = User.objects.create_user(email='bob@example.com', first_name='Bob', password=PASSWORD)
         cls.order = Order.objects.create(
-            customer=cls.anna, item_count=6, package_length_cm=40, package_width_cm=30, package_height_cm=25,
+            customer=cls.anna, firing_type=FiringType.objects.get(name='Glaze'), item_count=6, package_length_cm=40, package_width_cm=30, package_height_cm=25,
             notes='<b>fragile</b>',
         )
         cls.url = reverse('orders:detail', args=[cls.order.pk])

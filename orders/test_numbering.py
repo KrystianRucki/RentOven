@@ -7,7 +7,7 @@ from django.db.migrations.executor import MigrationExecutor
 from django.test import TestCase, TransactionTestCase
 from django.utils import timezone
 
-from .models import Order, next_order_number
+from .models import FiringType, Order, next_order_number
 
 User = get_user_model()
 
@@ -25,7 +25,8 @@ class OrderNumberTests(TestCase):
 
     def order(self, customer=None, **extra):
         data = {
-            'customer': customer or self.anna, 'item_count': 2,
+            'customer': customer or self.anna, 'firing_type': FiringType.objects.get(name='Bisque'),
+            'item_count': 2,
             'package_length_cm': 30, 'package_width_cm': 20, 'package_height_cm': 15,
         }
         data.update(extra)
@@ -90,6 +91,9 @@ class OrderNumberTests(TestCase):
 
 class NumberExistingOrdersMigrationTests(TransactionTestCase):
     """Migrations 0003/0004 number orders saved before numbering existed, then make the number required."""
+
+    # Migrating back and forth empties the tables; this restores the seeded firing types afterwards.
+    serialized_rollback = True
 
     before = [('orders', '0002_lower_item_and_package_limits')]
     after = [('orders', '0004_order_number_required')]

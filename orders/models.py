@@ -10,6 +10,9 @@ from django.utils import timezone
 MAX_ITEMS = 10
 MAX_PACKAGE_SIDE_CM = 50
 MAX_NOTES_LENGTH = 1000
+# Temperature range a firing type can have; the workshop kiln goes up to 1400 °C.
+MIN_FIRING_TEMPERATURE_C = 100
+MAX_FIRING_TEMPERATURE_C = 1400
 
 NUMBER_ATTEMPTS = 5
 
@@ -40,6 +43,35 @@ def _package_side(label):
     )
 
 
+class FiringType(models.Model):
+    """A kind of firing the workshop offers, e.g. bisque at 1000 °C or glaze at 1300 °C.
+
+    Kept in a table, not in code, so the workshop can add or change types in the admin.
+    """
+
+    name = models.CharField('name', max_length=50, unique=True)
+    temperature_c = models.PositiveSmallIntegerField(
+        'temperature (°C)',
+        validators=[MinValueValidator(MIN_FIRING_TEMPERATURE_C), MaxValueValidator(MAX_FIRING_TEMPERATURE_C)],
+    )
+
+    class Meta:
+        verbose_name = 'firing type'
+        verbose_name_plural = 'firing types'
+        ordering = ['temperature_c', 'name']
+        constraints = [
+            models.CheckConstraint(
+                condition=(
+                    Q(temperature_c__gte=MIN_FIRING_TEMPERATURE_C) & Q(temperature_c__lte=MAX_FIRING_TEMPERATURE_C)
+                ),
+                name='firing_type_temperature_range',
+            ),
+        ]
+
+    def __str__(self):
+        return f'{self.name} ({self.temperature_c} °C)'
+
+
 class OrderStatus(models.TextChoices):
     """Order workflow from RO-10: NOWE -> PRZYJĘTE -> WYPALANIE -> GOTOWE DO ODBIORU -> ODEBRANE."""
 
@@ -62,6 +94,13 @@ class Order(models.Model):
         on_delete=models.PROTECT,
         related_name='orders',
         verbose_name='customer',
+    )
+    # PROTECT: a firing type that orders use cannot be deleted, so no order loses its type.
+    firing_type = models.ForeignKey(
+        FiringType,
+        on_delete=models.PROTECT,
+        related_name='orders',
+        verbose_name='firing type',
     )
     item_count = models.PositiveSmallIntegerField(
         'number of items',

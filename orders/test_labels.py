@@ -7,7 +7,7 @@ from pypdf import PdfReader
 from reportlab.lib.pagesizes import A6
 
 from .labels import build_label
-from .models import Order
+from .models import FiringType, Order
 
 User = get_user_model()
 
@@ -26,7 +26,7 @@ class LabelPdfTests(TestCase):
             email='lucja@example.com', first_name='Łucja', last_name='Żółkiewska', password=PASSWORD,
         )
         cls.order = Order.objects.create(
-            customer=cls.customer, item_count=4, package_length_cm=40, package_width_cm=30, package_height_cm=25,
+            customer=cls.customer, firing_type=FiringType.objects.get(name='Glaze'), item_count=4, package_length_cm=40, package_width_cm=30, package_height_cm=25,
         )
 
     def test_label_is_one_a6_page(self):
@@ -84,7 +84,7 @@ class LabelDownloadTests(TestCase):
         cls.anna = User.objects.create_user(email='anna@example.com', first_name='Anna', password=PASSWORD)
         cls.bob = User.objects.create_user(email='bob@example.com', first_name='Bob', password=PASSWORD)
         cls.order = Order.objects.create(
-            customer=cls.anna, item_count=2, package_length_cm=30, package_width_cm=20, package_height_cm=15,
+            customer=cls.anna, firing_type=FiringType.objects.get(name='Bisque'), item_count=2, package_length_cm=30, package_width_cm=20, package_height_cm=15,
         )
         cls.url = reverse('orders:label', args=[cls.order.pk])
 
