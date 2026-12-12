@@ -47,6 +47,23 @@ class NavbarTests(TestCase):
         self.assertLess(name, html.index(f'href="{reverse("panel")}"'))
         self.assertLess(name, html.index('class="site-nav__logout"'))
 
+    def test_signed_in_user_sees_create_order_link(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse('home'))
+
+        self.assertContains(response, f'class="site-nav__link" href="{reverse("orders:create")}">Create order</a>')
+
+    def test_create_order_link_is_marked_on_the_order_form(self):
+        self.client.force_login(self.user)
+
+        response = self.client.get(reverse('orders:create'))
+
+        self.assertContains(response, f'href="{reverse("orders:create")}" aria-current="page"')
+
+    def test_anonymous_visitor_has_no_create_order_link(self):
+        self.assertNotContains(self.client.get(reverse('home')), reverse('orders:create'))
+
     def test_current_page_is_marked_in_navbar(self):
         self.client.force_login(self.user)
 

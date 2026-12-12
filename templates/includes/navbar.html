@@ -17,6 +17,7 @@
           <span class="site-nav__name">{{ user.first_name }}</span>
         </span>
         <a class="site-nav__link" href="{% url 'panel' %}"{% if current == 'panel' %} aria-current="page"{% endif %}>Your panel</a>
+        <a class="site-nav__link" href="{% url 'orders:create' %}"{% if current == 'orders:create' %} aria-current="page"{% endif %}>Create order</a>
         <form class="site-nav__logout" method="post" action="{% url 'accounts:logout' %}">
           {% csrf_token %}
           <button type="submit" class="site-nav__button">Sign out</button>

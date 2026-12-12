@@ -41,13 +41,13 @@ class OrderForm(forms.ModelForm):
         fields = ('item_count', 'package_length_cm', 'package_width_cm', 'package_height_cm', 'notes')
         labels = {
             'item_count': 'Number of items',
-            'package_length_cm': 'Length (cm)',
-            'package_width_cm': 'Width (cm)',
-            'package_height_cm': 'Height (cm)',
+            'package_length_cm': 'Length',
+            'package_width_cm': 'Width',
+            'package_height_cm': 'Height',
             'notes': 'Notes',
         }
         help_texts = {
-            'item_count': f'How many pieces are in the package (1-{MAX_ITEMS}).',
+            'item_count': f'How many pieces are in the package, up to {MAX_ITEMS}.',
             'package_length_cm': '',
             'package_width_cm': '',
             'package_height_cm': '',
