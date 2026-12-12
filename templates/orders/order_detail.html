@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ order }}{% endblock %}
+
+{% comment %}Bare markup for TASK-04.3; the layout comes in TASK-04.4.{% endcomment %}
+{% block content %}
+  <section class="card card--narrow" aria-labelledby="order-title">
+    <h1 id="order-title" class="card__title">{{ order }}</h1>
+
+    <dl>
+      <dt>Status</dt>
+      <dd>{{ order.get_status_display }}</dd>
+
+      <dt>Number of items</dt>
+      <dd>{{ order.item_count }}</dd>
+
+      <dt>Package size</dt>
+      <dd>{{ order.package_dimensions }}</dd>
+
+      <dt>Notes</dt>
+      <dd>{{ order.notes|default:"—"|linebreaksbr }}</dd>
+
+      <dt>Created</dt>
+      <dd>{{ order.created_at|date:"j M Y, H:i" }}</dd>
+    </dl>
+  </section>
+{% endblock %}
