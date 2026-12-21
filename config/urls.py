@@ -3,11 +3,12 @@ from django.contrib import admin
 from django.urls import include, path
 from django.views.generic import TemplateView
 
-from accounts.views import PanelView
+from orders.views import OrderListView
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='home.html'), name='home'),
-    path('panel/', PanelView.as_view(), name='panel'),
+    # The customer panel is the list of the customer's own orders (RO-03).
+    path('panel/', OrderListView.as_view(), name='panel'),
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls')),
     path('orders/', include('orders.urls')),

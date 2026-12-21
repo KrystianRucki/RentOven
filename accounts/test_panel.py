@@ -35,7 +35,7 @@ class PanelAccessTests(TestCase):
         response = self.client.get(self.url)
 
         self.assertEqual(response.status_code, 200)
-        self.assertTemplateUsed(response, 'accounts/panel.html')
+        self.assertTemplateUsed(response, 'orders/order_list.html')
         self.assertContains(response, 'Hello, Anna')
         self.assertContains(response, 'anna@example.com')
         self.assertNotContains(response, 'bob@example.com')

@@ -2,7 +2,7 @@ from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.http import FileResponse
-from django.views.generic import CreateView, DetailView, View
+from django.views.generic import CreateView, DetailView, ListView, View
 from django.views.generic.detail import SingleObjectMixin
 
 from .forms import OrderForm
@@ -15,6 +15,22 @@ class CustomerOrderMixin(LoginRequiredMixin):
 
     def get_queryset(self):
         return Order.objects.filter(customer=self.request.user)
+
+
+class OrderListView(CustomerOrderMixin, ListView):
+    """The customer panel ("My orders"): the signed-in customer's orders, newest first.
+
+    The orders are read from the database here and passed to the template as `orders`.
+    """
+
+    model = Order
+    template_name = 'orders/order_list.html'
+    context_object_name = 'orders'
+    paginate_by = 10
+
+    def get_queryset(self):
+        # firing_type is shown on every row, so fetch it in the same query.
+        return super().get_queryset().select_related('firing_type').order_by('-created_at', '-id')
 
 
 class OrderDetailView(CustomerOrderMixin, DetailView):

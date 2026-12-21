@@ -64,5 +64,5 @@ class RegistrationPageRenderingTests(TestCase):
         response = self.client.post(self.url, data, follow=True)
 
         self.assertContains(response, 'class="alert alert--success"')
-        self.assertTemplateUsed(response, 'accounts/panel.html')
+        self.assertTemplateUsed(response, 'orders/order_list.html')
         self.assertNotContains(self.client.get(reverse('panel')), 'alert--success')
