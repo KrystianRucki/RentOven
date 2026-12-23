@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Your panel{% endblock %}
+
+{% comment %}
+  Customer panel: the signed-in customer's own orders (RO-03).
+  `orders` comes from OrderListView, read from the database for this customer only.
+{% endcomment %}
+{% block content %}
+  <section class="panel" aria-labelledby="panel-title">
+    <header class="panel__header">
+      <h1 id="panel-title" class="card__title">Hello, {{ user.first_name }}</h1>
+      <p class="panel__meta">Signed in as {{ user.email }}</p>
+    </header>
+
+    <div class="card">
+      <div class="panel__section-head">
+        <h2 class="panel__section-title">Your firing orders</h2>
+        <a class="button" href="{% url 'orders:create' %}">Create order</a>
+      </div>
+
+      {% if orders %}
+        <ul class="order-list">
+          {% for order in orders %}
+            <li>
+              <a class="order-row" href="{{ order.get_absolute_url }}">
+                <span class="order-row__main">
+                  <span class="order-row__number">{{ order.number }}</span>
+                  <span class="order-row__date">{{ order.created_at|date:"j M Y" }}</span>
+                </span>
+                <span class="order-row__details">
+                  {{ order.firing_type.name }} · {{ order.item_count }} item{{ order.item_count|pluralize }} · {{ order.package_dimensions }}
+                </span>
+                <span class="status status--{{ order.status|lower }}">{{ order.get_status_display }}</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+
+        {% if is_paginated %}
+          <nav class="pager" aria-label="Order pages">
+            {% if page_obj.has_previous %}
+              <a class="button button--ghost" href="?page={{ page_obj.previous_page_number }}" rel="prev">Newer</a>
+            {% else %}
+              <span></span>
+            {% endif %}
+            <span class="pager__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+              <a class="button button--ghost" href="?page={{ page_obj.next_page_number }}" rel="next">Older</a>
+            {% else %}
+              <span></span>
+            {% endif %}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p class="empty-state">You have no orders yet. <a href="{% url 'orders:create' %}">Place your first firing order</a>.</p>
+      {% endif %}
+    </div>
+  </section>
+{% endblock %}

@@ -466,3 +466,151 @@ a:hover {
   color: var(--color-muted);
   text-align: center;
 }
+
+/* Customer order list (panel) ---------------------------------------------- */
+
+.panel__section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.panel__section-head .panel__section-title {
+  margin-bottom: 0;
+}
+
+.order-list {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.order-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "main status"
+    "details status";
+  align-items: center;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  padding: var(--space-4);
+  color: var(--color-text);
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.order-row:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-card);
+}
+
+.order-row:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.order-row__main {
+  grid-area: main;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+
+.order-row__number {
+  font-weight: 700;
+  font-size: var(--text-lg);
+}
+
+.order-row__date,
+.order-row__details {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.order-row__details {
+  grid-area: details;
+}
+
+.order-row .status {
+  grid-area: status;
+}
+
+/* Status badge: one colour per step of the order workflow */
+
+.status {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: 999px;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink-900);
+  background: var(--cream-200);
+}
+
+.status--new {
+  color: var(--brick-700);
+  background: var(--brick-100);
+}
+
+.status--accepted {
+  color: #6b4e00;
+  background: #f8ecc8;
+}
+
+.status--firing {
+  color: var(--cream-50);
+  background: var(--brick-500);
+}
+
+.status--ready_for_pickup {
+  color: var(--success);
+  background: #e3efe5;
+}
+
+.status--collected {
+  color: var(--ink-600);
+  background: var(--cream-200);
+}
+
+.pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.pager > :last-child {
+  justify-self: end;
+}
+
+.pager__info {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 480px) {
+  .order-row {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "main"
+      "details"
+      "status";
+  }
+
+  .order-row .status {
+    justify-self: start;
+  }
+}
