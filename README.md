@@ -53,6 +53,14 @@ python manage.py runserver
 
 The app is available at http://127.0.0.1:8000/. The database is a local SQLite file (`db.sqlite3`, not committed).
 
+Optional sample data for development (one customer with orders in every status):
+
+```bash
+python manage.py seed_demo
+```
+
+Sign in as `user@example.com` with the password `Password123!`. Running the command again resets this customer's orders. It works only with `DJANGO_DEBUG` on.
+
 Run tests (they also need the test-only packages):
 
 ```bash
