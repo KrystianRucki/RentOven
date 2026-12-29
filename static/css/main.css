@@ -360,10 +360,142 @@ a:hover {
 
 /* Package label download on the order page */
 
+/* Order page: the order printed like a shop receipt */
+
+.order-page {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.order-page__back {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-sm);
+}
+
+.receipt {
+  position: relative;
+  padding: var(--space-8) var(--space-6);
+  font-family: Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", "Courier New", monospace;
+  color: var(--color-text);
+  background: var(--cream-50);
+  /* drop-shadow, unlike box-shadow, follows the torn edges */
+  filter: drop-shadow(0 6px 12px rgba(46, 35, 29, 0.14));
+}
+
+/* Torn paper: a row of small triangles above and below */
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--cream-50) 90deg, transparent 0) center / 16px 8px repeat-x;
+}
+
+.receipt::before {
+  bottom: calc(100% - 1px);
+  transform: scaleY(-1);
+}
+
+.receipt::after {
+  top: calc(100% - 1px);
+}
+
+.receipt__header {
+  text-align: center;
+  font-size: var(--text-sm);
+}
+
+.receipt__shop {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.receipt__order,
+.receipt__rows,
+.receipt__barcode {
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: 2px dashed var(--color-accent);
+}
+
+.receipt__order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.receipt__number {
+  font-size: 1.5rem;
+}
+
+.receipt__order .status {
+  font-family: var(--font-sans);
+}
+
+.receipt__rows {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.receipt__rows > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.receipt__rows dt {
+  flex-shrink: 0;
+}
+
+.receipt__rows dd {
+  margin: 0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+/* Notes can be long, so they get the full width under their label. */
+.receipt__rows > .receipt__notes {
+  display: block;
+}
+
+.receipt__notes dd {
+  margin-top: var(--space-1);
+  text-align: left;
+  color: var(--color-muted);
+}
+
+.receipt__total {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.receipt__hint {
+  margin-top: var(--space-2);
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+/* The bars stay dark: scanners read with red light and may not see brick ones. */
+.receipt__barcode {
+  text-align: center;
+  letter-spacing: 0.15em;
+}
+
+.receipt__barcode svg {
+  display: block;
+  width: 100%;
+  height: 4.5rem;
+  margin-bottom: var(--space-2);
+  fill: var(--ink-900);
+}
+
 .order-label {
-  margin-top: var(--space-6);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
+  margin-top: var(--space-8);
   display: grid;
   gap: var(--space-3);
 }

@@ -6,6 +6,7 @@ from django.http import FileResponse
 from django.views.generic import CreateView, DetailView, ListView, View
 from django.views.generic.detail import SingleObjectMixin
 
+from .barcodes import barcode_svg
 from .forms import OrderForm
 from .labels import build_label
 from .models import MAX_ITEMS, MAX_PACKAGE_SIDE_CM, Order
@@ -63,11 +64,24 @@ class OrderListView(CustomerOrderMixin, ListView):
 
 
 class OrderDetailView(CustomerOrderMixin, DetailView):
-    """The order page: confirmation right after ordering, later also status, weight, price and timer."""
+    """The order page, laid out like a receipt: status, details, weight, price and barcode; later also a timer."""
 
     model = Order
     template_name = 'orders/order_detail.html'
     context_object_name = 'order'
+
+    def get_queryset(self):
+        return super().get_queryset().select_related('firing_type')
+
+    def get_context_data(self, **kwargs):
+        return super().get_context_data(
+            barcode=barcode_svg(self.object.number),
+            workshop_name=settings.WORKSHOP_NAME,
+            workshop_address_lines=settings.WORKSHOP_ADDRESS_LINES,
+            workshop_email=settings.WORKSHOP_EMAIL,
+            workshop_phone=settings.WORKSHOP_PHONE,
+            **kwargs,
+        )
 
 
 class OrderLabelView(CustomerOrderMixin, SingleObjectMixin, View):
