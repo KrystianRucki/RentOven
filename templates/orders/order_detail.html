@@ -20,6 +20,12 @@
       <dt>Package size</dt>
       <dd>{{ order.package_dimensions }}</dd>
 
+      <dt>Weight</dt>
+      <dd>{% if order.weight_kg is not None %}{{ order.weight_kg }} kg{% else %}Not set yet{% endif %}</dd>
+
+      <dt>Price</dt>
+      <dd>{% if order.price_pln is not None %}{{ order.price_pln }} PLN{% else %}Not set yet{% endif %}</dd>
+
       <dt>Notes</dt>
       <dd>{{ order.notes|default:"—"|linebreaksbr }}</dd>
 

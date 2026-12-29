@@ -1,4 +1,6 @@
 """Firing orders placed by customers."""
+from decimal import Decimal
+
 from django.conf import settings
 from django.core.validators import MaxLengthValidator, MaxValueValidator, MinValueValidator
 from django.db import IntegrityError, models, transaction
@@ -13,6 +15,11 @@ MAX_NOTES_LENGTH = 1000
 # Temperature range a firing type can have; the workshop kiln goes up to 1400 °C.
 MIN_FIRING_TEMPERATURE_C = 100
 MAX_FIRING_TEMPERATURE_C = 1400
+
+# Limits for the values the workshop sets; the upper ones catch typing mistakes.
+MIN_AMOUNT = Decimal('0.01')
+MAX_WEIGHT_KG = Decimal('100')
+MAX_PRICE_PLN = Decimal('10000')
 
 NUMBER_ATTEMPTS = 5
 
@@ -116,6 +123,23 @@ class Order(models.Model):
         blank=True,
         validators=[MaxLengthValidator(MAX_NOTES_LENGTH)],
     )
+    # Set by the workshop after it receives the package; empty means "not set yet".
+    weight_kg = models.DecimalField(
+        'weight (kg)',
+        max_digits=5,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(MIN_AMOUNT), MaxValueValidator(MAX_WEIGHT_KG)],
+    )
+    price_pln = models.DecimalField(
+        'price (PLN)',
+        max_digits=7,
+        decimal_places=2,
+        null=True,
+        blank=True,
+        validators=[MinValueValidator(MIN_AMOUNT), MaxValueValidator(MAX_PRICE_PLN)],
+    )
     status = models.CharField('status', max_length=20, choices=Status.choices, default=Status.NEW)
     created_at = models.DateTimeField('created', auto_now_add=True)
     updated_at = models.DateTimeField('last updated', auto_now=True)
@@ -145,6 +169,15 @@ class Order(models.Model):
                     & Q(package_height_cm__gte=1) & Q(package_height_cm__lte=MAX_PACKAGE_SIDE_CM)
                 ),
                 name='order_package_size_range',
+            ),
+            # An empty (NULL) weight or price passes these checks.
+            models.CheckConstraint(
+                condition=Q(weight_kg__gte=MIN_AMOUNT) & Q(weight_kg__lte=MAX_WEIGHT_KG),
+                name='order_weight_range',
+            ),
+            models.CheckConstraint(
+                condition=Q(price_pln__gte=MIN_AMOUNT) & Q(price_pln__lte=MAX_PRICE_PLN),
+                name='order_price_range',
             ),
         ]
 
