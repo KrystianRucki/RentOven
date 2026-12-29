@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db.models import Count, Q
 from django.http import FileResponse
 from django.views.generic import CreateView, DetailView, ListView, View
 from django.views.generic.detail import SingleObjectMixin
@@ -21,7 +22,16 @@ class OrderListView(CustomerOrderMixin, ListView):
     """The customer panel ("My orders"): the signed-in customer's orders, newest first.
 
     The orders are read from the database here and passed to the template as `orders`.
+    ?show=active|completed|all picks the tab; anything else means the active orders.
     """
+
+    COMPLETED = Q(status=Order.Status.COLLECTED)
+    TABS = {
+        'active': ('Active', ~COMPLETED),
+        'completed': ('Completed', COMPLETED),
+        'all': ('All', Q()),
+    }
+    DEFAULT_TAB = 'active'
 
     model = Order
     template_name = 'orders/order_list.html'
@@ -29,8 +39,27 @@ class OrderListView(CustomerOrderMixin, ListView):
     paginate_by = 10
 
     def get_queryset(self):
+        _, condition = self.TABS[self.current_tab]
         # firing_type is shown on every row, so fetch it in the same query.
-        return super().get_queryset().select_related('firing_type').order_by('-created_at', '-id')
+        return super().get_queryset().filter(condition).select_related('firing_type').order_by('-created_at', '-id')
+
+    @property
+    def current_tab(self):
+        tab = self.request.GET.get('show')
+        return tab if tab in self.TABS else self.DEFAULT_TAB
+
+    def get_context_data(self, **kwargs):
+        counts = super().get_queryset().aggregate(
+            all=Count('pk'),
+            completed=Count('pk', filter=self.COMPLETED),
+        )
+        counts['active'] = counts['all'] - counts['completed']
+        return super().get_context_data(
+            current_tab=self.current_tab,
+            has_any_orders=counts['all'] > 0,
+            tabs=[{'key': key, 'label': label, 'count': counts[key]} for key, (label, _) in self.TABS.items()],
+            **kwargs,
+        )
 
 
 class OrderDetailView(CustomerOrderMixin, DetailView):

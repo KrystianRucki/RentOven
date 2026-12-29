@@ -13,6 +13,14 @@
       <p class="panel__meta">Signed in as {{ user.email }}</p>
     </header>
 
+    {% if has_any_orders %}
+      <nav class="tabs" aria-label="Filter orders">
+        {% for tab in tabs %}
+          <a class="tabs__link" href="?show={{ tab.key }}"{% if tab.key == current_tab %} aria-current="page"{% endif %}>{{ tab.label }} <span class="tabs__count">{{ tab.count }}</span></a>
+        {% endfor %}
+      </nav>
+    {% endif %}
+
     <div class="card">
       <div class="panel__section-head">
         <h2 class="panel__section-title">Your firing orders</h2>
@@ -40,18 +48,20 @@
         {% if is_paginated %}
           <nav class="pager" aria-label="Order pages">
             {% if page_obj.has_previous %}
-              <a class="button button--ghost" href="?page={{ page_obj.previous_page_number }}" rel="prev">Newer</a>
+              <a class="button button--ghost" href="?show={{ current_tab }}&amp;page={{ page_obj.previous_page_number }}" rel="prev">Newer</a>
             {% else %}
               <span></span>
             {% endif %}
             <span class="pager__info">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
             {% if page_obj.has_next %}
-              <a class="button button--ghost" href="?page={{ page_obj.next_page_number }}" rel="next">Older</a>
+              <a class="button button--ghost" href="?show={{ current_tab }}&amp;page={{ page_obj.next_page_number }}" rel="next">Older</a>
             {% else %}
               <span></span>
             {% endif %}
           </nav>
         {% endif %}
+      {% elif has_any_orders %}
+        <p class="empty-state">{% if current_tab == 'completed' %}No completed orders yet. Orders appear here once you collect them.{% else %}No active orders right now.{% endif %}</p>
       {% else %}
         <p class="empty-state">You have no orders yet. <a href="{% url 'orders:create' %}">Place your first firing order</a>.</p>
       {% endif %}
