@@ -2,41 +2,52 @@
 
 {% block title %}{{ order }}{% endblock %}
 
-{% comment %}Plain layout for now; the full order page comes with RO-05.{% endcomment %}
 {% block content %}
-  <section class="card card--narrow" aria-labelledby="order-title">
-    <h1 id="order-title" class="card__title">{{ order }}</h1>
+  <div class="order-page">
+    <p class="order-page__back"><a href="{% url 'panel' %}">← Back to your orders</a></p>
 
-    <dl>
-      <dt>Status</dt>
-      <dd>{{ order.get_status_display }}</dd>
+    {# The order as a shop receipt: workshop, order details, price, barcode. #}
+    <article class="receipt" aria-labelledby="order-title">
+      <header class="receipt__header">
+        <p class="receipt__shop">{{ workshop_name }}</p>
+        {% for line in workshop_address_lines %}<p>{{ line }}</p>{% endfor %}
+        <p>{{ workshop_email }}</p>
+        {% if workshop_phone %}<p>Tel: {{ workshop_phone }}</p>{% endif %}
+      </header>
 
-      <dt>Firing type</dt>
-      <dd>{{ order.firing_type }}</dd>
+      <div class="receipt__order">
+        <h1 id="order-title" class="receipt__number">{{ order.number }}</h1>
+        <span class="status status--{{ order.status|lower }}">{{ order.get_status_display }}</span>
+      </div>
 
-      <dt>Number of items</dt>
-      <dd>{{ order.item_count }}</dd>
+      <dl class="receipt__rows">
+        <div><dt>Date</dt><dd>{{ order.created_at|date:"j M Y, H:i" }}</dd></div>
+        <div><dt>Firing type</dt><dd>{{ order.firing_type }}</dd></div>
+        <div><dt>Number of items</dt><dd>{{ order.item_count }}</dd></div>
+        <div><dt>Package size</dt><dd>{{ order.package_dimensions }}</dd></div>
+        <div><dt>Weight</dt><dd>{% if order.weight_kg is not None %}{{ order.weight_kg }} kg{% else %}Not set yet{% endif %}</dd></div>
+        {% if order.notes %}
+          <div class="receipt__notes"><dt>Notes</dt><dd>{{ order.notes|linebreaksbr }}</dd></div>
+        {% endif %}
+      </dl>
 
-      <dt>Package size</dt>
-      <dd>{{ order.package_dimensions }}</dd>
+      <dl class="receipt__rows receipt__total">
+        <div><dt>Price</dt><dd>{% if order.price_pln is not None %}{{ order.price_pln }} PLN{% else %}Not set yet{% endif %}</dd></div>
+      </dl>
+      {% if order.weight_kg is None or order.price_pln is None %}
+        <p class="receipt__hint">The workshop fills in missing values after checking your package.</p>
+      {% endif %}
 
-      <dt>Weight</dt>
-      <dd>{% if order.weight_kg is not None %}{{ order.weight_kg }} kg{% else %}Not set yet{% endif %}</dd>
+      <div class="receipt__barcode" aria-hidden="true">
+        <svg viewBox="0 0 {{ barcode.width }} 1" preserveAspectRatio="none" shape-rendering="crispEdges"><path d="{{ barcode.path }}"/></svg>
+        <p>{{ order.number }}</p>
+      </div>
+    </article>
 
-      <dt>Price</dt>
-      <dd>{% if order.price_pln is not None %}{{ order.price_pln }} PLN{% else %}Not set yet{% endif %}</dd>
-
-      <dt>Notes</dt>
-      <dd>{{ order.notes|default:"—"|linebreaksbr }}</dd>
-
-      <dt>Created</dt>
-      <dd>{{ order.created_at|date:"j M Y, H:i" }}</dd>
-    </dl>
-
-    <div class="order-label">
-      <h2 class="order-label__title">Package label</h2>
+    <section class="card order-label" aria-labelledby="label-title">
+      <h2 id="label-title" class="order-label__title">Package label</h2>
       <p class="order-label__text">Print the label (A6, or on A4 and cut it out), stick it on the package and send it to the workshop.</p>
       <a class="button button--block" href="{% url 'orders:label' order.pk %}" download>Download label (PDF)</a>
-    </div>
-  </section>
+    </section>
+  </div>
 {% endblock %}

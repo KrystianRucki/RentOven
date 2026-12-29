@@ -121,5 +121,5 @@ class LabelDownloadTests(TestCase):
 
         response = self.client.get(reverse('orders:detail', args=[self.order.pk]))
 
-        self.assertContains(response, f'<h1 id="order-title" class="card__title">{self.order.number}</h1>')
+        self.assertContains(response, f'<h1 id="order-title" class="receipt__number">{self.order.number}</h1>')
         self.assertContains(response, f'href="{self.url}" download>Download label (PDF)</a>')
