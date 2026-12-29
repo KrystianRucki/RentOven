@@ -15,7 +15,10 @@ class FiringTypeAdmin(admin.ModelAdmin):
 class OrderAdmin(admin.ModelAdmin):
     """Basic admin view of orders, useful for checking data until the staff panel exists."""
 
-    list_display = ('__str__', 'customer', 'firing_type', 'item_count', 'package_dimensions', 'status', 'created_at')
+    list_display = (
+        '__str__', 'customer', 'firing_type', 'item_count', 'package_dimensions',
+        'weight_kg', 'price_pln', 'status', 'created_at',
+    )
     list_filter = ('status', 'firing_type', 'created_at')
     search_fields = ('number', 'customer__email', 'customer__first_name')
     list_select_related = ('customer', 'firing_type')

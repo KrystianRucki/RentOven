@@ -89,3 +89,37 @@ class WeightPricePageTests(TestCase):
         order = Order.objects.get()
         self.assertIsNone(order.weight_kg)
         self.assertIsNone(order.price_pln)
+
+
+class WeightPriceAdminTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.admin = User.objects.create_superuser(email='admin@example.com', first_name='Admin', password=PASSWORD)
+        cls.order = make_order(cls.admin)
+        cls.url = reverse('admin:orders_order_change', args=[cls.order.pk])
+
+    def setUp(self):
+        self.client.force_login(self.admin)
+
+    def save(self, **values):
+        data = {
+            'customer': self.admin.pk, 'firing_type': self.order.firing_type_id, 'item_count': 6,
+            'package_length_cm': 40, 'package_width_cm': 30, 'package_height_cm': 25,
+            'notes': '', 'status': 'ACCEPTED', 'weight_kg': '', 'price_pln': '',
+        }
+        response = self.client.post(self.url, {**data, **values})
+        self.order.refresh_from_db()
+        return response
+
+    def test_admin_can_set_and_clear_weight_and_price(self):
+        self.save(weight_kg='4.35', price_pln='120.50')
+        self.assertEqual((self.order.weight_kg, self.order.price_pln), (Decimal('4.35'), Decimal('120.50')))
+
+        self.save()
+        self.assertEqual((self.order.weight_kg, self.order.price_pln), (None, None))
+
+    def test_admin_shows_an_error_for_values_outside_the_limits(self):
+        response = self.save(weight_kg='500', price_pln='0')
+
+        self.assertEqual(set(response.context['adminform'].form.errors), {'weight_kg', 'price_pln'})
+        self.assertIsNone(self.order.weight_kg)
